@@ -19,7 +19,7 @@ jobs:
       matrix:
         php: ['7.4', '8.0', '8.1', '8.2', '8.3']
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Cài PHP / Set up PHP
         uses: shivammathur/setup-php@v2
@@ -41,7 +41,7 @@ jobs:
     name: Shell Lint
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Kiểm tra cú pháp bash / Bash syntax check
         run: |
@@ -59,7 +59,7 @@ jobs:
     name: Quét vật liệu mã hoá / Secret scan
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Chặn khoá riêng và chứng chỉ lọt vào repo / Block keys and certificates
         run: |
@@ -88,7 +88,7 @@ jobs:
     name: Kiểm tra liên kết tài liệu / Docs link check
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Kiểm tra liên kết nội bộ / Check internal links
         run: |
