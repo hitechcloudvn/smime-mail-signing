@@ -60,7 +60,7 @@ WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT
 
 echo "==> [1/6] Chuyển sang định dạng PEM / Convert to PEM format"
-if head -1 "$P7B" | grep -q 'BEGIN CERTIFICATE'; then
+if grep -q 'BEGIN CERTIFICATE' <<< "$(head -1 "$P7B")"; then
     cp "$P7B" "$WORK/chain.pem"
 else
     openssl pkcs7 -print_certs -in "$P7B" -out "$WORK/chain.pem"
@@ -82,7 +82,7 @@ for f in c-*.pem; do
     I=$(echo "$ISSUER" | sed 's/^issuer=//')
 
     # Cert leaf: không phải CA (không có CA:TRUE trong basicConstraints) / Leaf cert: not a CA (no CA:TRUE in basicConstraints)
-    if openssl x509 -in "$f" -noout -text 2>/dev/null | grep -q 'CA:TRUE'; then
+    if grep -q 'CA:TRUE' <<< "$(openssl x509 -in "$f" -noout -text 2>/dev/null)"; then
         # Root tự ký thì bỏ, chỉ giữ intermediate / Skip self-signed roots, keep intermediates only
         if [ "$S" = "$I" ]; then
             echo "    [bỏ ] Root tự ký: $(echo "$S" | grep -o 'CN = [^,]*' || echo "$S") / [skip ] Self-signed root: $(echo "$S" | grep -o 'CN = [^,]*' || echo "$S")"
